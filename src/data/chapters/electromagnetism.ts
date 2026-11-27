@@ -5,7 +5,7 @@ export const electromagnetism: Chapter = {
   title: '电磁学',
   enTitle: 'Electromagnetism',
   accent: '#10b981',
-  description: '从库仑定律到麦克斯韦方程组：静电场、导体与电介质、恒定磁场、磁介质与电磁感应。',
+  description: '从库仑定律到麦克斯韦方程组：静电场、导体与电介质、恒定磁场、磁介质、电磁感应与电磁场。',
   points: [
     {
       id: 'coulomb-law',
@@ -817,22 +817,24 @@ export const electromagnetism: Chapter = {
     },
     {
       id: 'induction',
-      title: '电磁感应',
-      summary: '磁通量变化产生感应电动势，楞次定律指明感应电流的方向。',
+      title: '电磁感应定律',
+      summary: '磁通量变化是产生感应电动势的根本原因：法拉第定律给出大小，楞次定律给出方向。',
       formulas: [
-        { latex: String.raw`\varepsilon = -\frac{d\Phi}{dt}`, note: '法拉第电磁感应定律' },
-        { latex: String.raw`\varepsilon = BLv\sin\theta`, note: '动生电动势' },
         {
-          latex: String.raw`\varepsilon = -L\frac{dI}{dt},\quad W_m = \frac{1}{2}LI^2`,
-          note: '自感电动势与磁场能量',
+          latex: String.raw`\varepsilon = -\frac{d\Phi}{dt},\qquad \varepsilon = -N\frac{d\Phi}{dt}`,
+          note: '法拉第电磁感应定律（N 为线圈匝数）',
         },
-        { latex: String.raw`\varepsilon = -M\frac{dI}{dt}`, note: '互感电动势' },
+        { latex: String.raw`\Phi = \int_S \vec{B}\cdot d\vec{S}`, note: '磁通量：B 在曲面 S 上的通量' },
+        {
+          latex: String.raw`q = N\frac{\Delta\Phi}{R}`,
+          note: '通过回路的感应电量，只与磁通量变化量有关',
+        },
       ],
       keyPoints: [
-        '感应电流的磁场总是阻碍引起感应电流的磁通量变化（楞次定律）。',
-        '动生电动势的非静电力是洛伦兹力，感生电动势的非静电力是涡旋电场。',
-        '涡旋电场的电场线闭合，是非保守场。',
-        '自感系数 L 只由线圈自身几何结构与介质决定。',
+        '感应电动势的大小只取决于磁通量的变化率，而不是磁通量本身的大小。',
+        '楞次定律：感应电流的磁场总是阻碍原磁通量的变化，这是能量守恒的必然结果。',
+        '感应电量 q = NΔΦ/R 只与磁通量的变化量有关，与变化快慢无关。',
+        '回路电阻一定时，磁通量变化越快，感应电流越大，产生的焦耳热越多。',
       ],
       examples: [
         {
@@ -845,19 +847,57 @@ export const electromagnetism: Chapter = {
         },
         {
           question:
+            '面积 $S = 0.020\\ \\mathrm{m^{2}}$、$N = 100$ 匝的线圈电阻 $R = 5.0\\ \\Omega$，置于 $B = 0.50\\ \\mathrm{T}$ 的匀强磁场中，线圈平面与磁场垂直。若线圈在 $0.20\\ \\mathrm{s}$ 内绕直径转过 $180^{\\circ}$，求该过程的平均感应电动势与通过导线截面的电荷量。',
+          answer: '$\\bar{\\varepsilon} = 10\\ \\mathrm{V}$，$q = 0.40\\ \\mathrm{C}$。',
+          explanation:
+            '翻转 $180^{\\circ}$ 后磁通量由 $\\Phi = BS$ 变为 $-BS$，故 $|\\Delta\\Phi| = 2BS = 2\\times0.50\\times0.020 = 2.0\\times10^{-2}\\ \\mathrm{Wb}$。平均电动势 $\\bar{\\varepsilon} = N\\frac{|\\Delta\\Phi|}{\\Delta t} = 100\\times\\frac{2.0\\times10^{-2}}{0.20} = 10\\ \\mathrm{V}$；感应电量 $q = N\\frac{|\\Delta\\Phi|}{R} = 100\\times\\frac{2.0\\times10^{-2}}{5.0} = 0.40\\ \\mathrm{C}$，与翻转快慢无关，只由磁通量变化量决定。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '在纸面内，一根长直导线与一个矩形线圈共面，导线位于线圈左侧，其中的电流方向向上。当导线中电流突然增大时，判断线圈中感应电流的方向以及线圈的运动趋势。',
+          answer: '感应电流沿逆时针方向；线圈向左（远离导线）运动。',
+          explanation:
+            '导线中电流向上，其右侧穿过线圈的磁场垂直纸面向里。电流增大使向里的磁通量增大，由楞次定律，感应电流的磁场垂直纸面向外，由右手螺旋定则知感应电流沿逆时针方向。逆时针环绕时线圈左侧边（靠近导线的一边）电流向下，与导线电流反向，两条反向电流互相排斥，故线圈受力向左、远离导线。也可直接按「阻碍磁通量增大」判断：线圈有远离导线、进入弱场区的趋势。',
+          difficulty: 3,
+        },
+      ],
+      level: 2,
+    },
+    {
+      id: 'motional-induced-emf',
+      title: '动生电动势和感生电动势',
+      summary: '动生电动势的非静电力是洛伦兹力，感生电动势的非静电力是变化磁场激发的涡旋电场，两者都服从法拉第定律。',
+      formulas: [
+        {
+          latex: String.raw`\varepsilon = \int_L (\vec{v}\times\vec{B})\cdot d\vec{l}`,
+          note: '动生电动势的普遍表达式',
+        },
+        { latex: String.raw`\varepsilon = Blv\sin\theta`, note: '匀强磁场中直导线平动（θ 为 v 与 B 的夹角）' },
+        { latex: String.raw`\varepsilon = \frac{1}{2}B\omega l^{2}`, note: '绕一端在垂直磁场的平面内转动的导体棒' },
+        {
+          latex: String.raw`\oint_L \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}`,
+          note: '感生电动势：涡旋电场沿闭合回路的环路积分',
+        },
+        {
+          latex: String.raw`E = \frac{r}{2}\frac{dB}{dt}\ (r<R),\qquad E = \frac{R^{2}}{2r}\frac{dB}{dt}\ (r>R)`,
+          note: '圆柱形均匀变化磁场内外的涡旋电场',
+        },
+      ],
+      keyPoints: [
+        '动生电动势的非静电力是洛伦兹力，感生电动势的非静电力是涡旋电场，两者都满足 ε = −dΦ/dt。',
+        '动生电动势只在导体切割磁感线时出现：导体沿磁场方向运动或与磁场平行放置时电动势为零。',
+        '涡旋电场由变化的磁场激发，电场线闭合，是非保守场，不能引入电势概念。',
+        '计算 ε = Blv 时 l 应取导体在同时垂直于 v 与 B 的方向上的有效投影长度。',
+      ],
+      examples: [
+        {
+          question:
             '长 $L = 0.50\\ \\mathrm{m}$ 的导体棒在 $B = 0.50\\ \\mathrm{T}$ 的匀强磁场中以 $v = 2.0\\ \\mathrm{m/s}$ 运动，棒、速度与磁场三者互相垂直。求棒两端的动生电动势。',
           answer: '$\\varepsilon = 0.50\\ \\mathrm{V}$。',
           explanation:
             '$\\varepsilon = BLv = 0.50\\times0.50\\times2.0 = 0.50\\ \\mathrm{V}$。动生电动势的非静电力是洛伦兹力，方向可用右手定则判断：让磁感线穿入掌心、拇指指向速度方向，四指指向正电荷受力（即高电势）端。',
           difficulty: 2,
-        },
-        {
-          question:
-            '自感 $L = 0.20\\ \\mathrm{H}$ 的线圈中电流在 $0.10\\ \\mathrm{s}$ 内由 $2.0\\ \\mathrm{A}$ 均匀减小到 $0.50\\ \\mathrm{A}$。求自感电动势的大小，以及电流为 $2.0\\ \\mathrm{A}$ 时线圈储存的磁场能量。',
-          answer: '$|\\varepsilon| = 3.0\\ \\mathrm{V}$，$W_m = 0.40\\ \\mathrm{J}$。',
-          explanation:
-            '$|\\varepsilon| = L\\frac{|\\Delta I|}{\\Delta t} = 0.20\\times\\frac{1.5}{0.10} = 3.0\\ \\mathrm{V}$，方向与原电流方向相同（阻碍电流减小）；$W_m = \\frac{1}{2}LI^{2} = \\frac{1}{2}\\times0.20\\times2.0^{2} = 0.40\\ \\mathrm{J}$。',
-          difficulty: 3,
         },
         {
           question:
@@ -867,13 +907,208 @@ export const electromagnetism: Chapter = {
             '$\\varepsilon = Blv = 0.50\\times0.40\\times1.5 = 0.30\\ \\mathrm{V}$，$I = \\frac{\\varepsilon}{R} = 1.5\\ \\mathrm{A}$；安培力 $F = BIl = 0.50\\times1.5\\times0.40 = 0.30\\ \\mathrm{N}$，方向阻碍相对运动。匀速时外力与安培力平衡，$P = Fv = 0.30\\times1.5 = 0.45\\ \\mathrm{W}$，恰好等于焦耳热功率 $I^{2}R$。',
           difficulty: 3,
         },
+        {
+          question:
+            '长 $l = 0.60\\ \\mathrm{m}$ 的导体棒 $OA$ 绕 $O$ 端在垂直于匀强磁场的平面内匀速转动，转速对应的角速度 $\\omega = 10\\ \\mathrm{rad/s}$，磁感应强度 $B = 0.20\\ \\mathrm{T}$ 且垂直纸面向里，棒沿逆时针方向转动（俯视）。求棒上动生电动势的大小与 $O$、$A$ 两端的电势高低。',
+          answer: '$\\varepsilon = 0.36\\ \\mathrm{V}$，$O$ 端电势高，$U_A - U_O = -0.36\\ \\mathrm{V}$。',
+          explanation:
+            '棒上距 $O$ 为 $x$ 处的线速度 $v = \\omega x$，该处小段 $dx$ 的电动势 $d\\varepsilon = Bv\\,dx = B\\omega x\\,dx$，积分得 $\\varepsilon = \\frac{1}{2}B\\omega l^{2} = \\frac{1}{2}\\times0.20\\times10\\times0.60^{2} = 0.36\\ \\mathrm{V}$。由 $\\vec{v}\\times\\vec{B}$ 判断：$B$ 垂直纸面向里、$v$ 沿切向指向逆时针方向，正电荷受到的洛伦兹力指向 $O$ 端，故 $O$ 端电势高。',
+          difficulty: 3,
+        },
+        {
+          question:
+            '半径 $R = 0.10\\ \\mathrm{m}$ 的圆柱形区域内存在均匀磁场，$\\frac{dB}{dt} = 1.0\\ \\mathrm{T/s}$ 且磁场在增大。求距轴线 $r_1 = 0.05\\ \\mathrm{m}$ 和 $r_2 = 0.20\\ \\mathrm{m}$ 处的涡旋电场大小。',
+          answer: '两处均为 $E = 2.5\\times10^{-2}\\ \\mathrm{V/m}$。',
+          explanation:
+            '取以轴线为圆心、半径 $r$ 的圆为环路，由 $\\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi}{dt}$ 得 $E\\cdot2\\pi r = \\pi r^{2}\\frac{dB}{dt}$（$r<R$），故 $E = \\frac{r}{2}\\frac{dB}{dt} = \\frac{0.05}{2}\\times1.0 = 2.5\\times10^{-2}\\ \\mathrm{V/m}$。对 $r_2>R$，环路包围的磁通量只有 $\\pi R^{2}B$，故 $E = \\frac{R^{2}}{2r_2}\\frac{dB}{dt} = \\frac{0.10^{2}}{2\\times0.20}\\times1.0 = 2.5\\times10^{-2}\\ \\mathrm{V/m}$。两者数值巧合相同，但场外随 $r$ 反比衰减。',
+          difficulty: 4,
+        },
+      ],
+      level: 2,
+    },
+    {
+      id: 'self-mutual-inductance',
+      title: '自感和互感',
+      summary: '自感是回路电流变化引起自身磁通量变化，互感是相邻回路之间的磁场耦合，二者都由几何结构与介质决定。',
+      formulas: [
+        {
+          latex: String.raw`\Phi = LI,\qquad \varepsilon_L = -L\frac{dI}{dt}`,
+          note: '自感系数与自感电动势',
+        },
+        {
+          latex: String.raw`L = \mu_0 n^{2}V = \frac{\mu_0 N^{2}S}{l}`,
+          note: '长直螺线管的自感（n = N/l 为单位长度匝数）',
+        },
+        {
+          latex: String.raw`M = \frac{\Phi_{21}}{I_1} = \frac{\Phi_{12}}{I_2},\qquad \varepsilon_{21} = -M\frac{dI_1}{dt}`,
+          note: '互感系数与互感电动势',
+        },
+        { latex: String.raw`M = k\sqrt{L_1L_2}\quad (0\le k\le 1)`, note: '互感与自感的关系，k 为耦合系数' },
+        { latex: String.raw`L = L_1 + L_2 \pm 2M`, note: '两线圈串联：顺串取 +，反串取 −' },
+      ],
+      keyPoints: [
+        '自感系数 L 只由线圈的几何形状、匝数与介质决定，与电流大小无关，单位为 H。',
+        '自感电动势总是阻碍电流的变化：电流增大时与电流反向，电流减小时与电流同向。',
+        '互感系数具有互易性 M₁₂ = M₂₁，只由两线圈的形状、相对位置与介质决定。',
+        '两线圈顺串（磁场相互加强）时 L = L₁ + L₂ + 2M，反串时 L = L₁ + L₂ − 2M。',
+      ],
+      examples: [
+        {
+          question:
+            '自感 $L = 0.20\\ \\mathrm{H}$ 的线圈中电流在 $0.10\\ \\mathrm{s}$ 内由 $2.0\\ \\mathrm{A}$ 均匀减小到 $0.50\\ \\mathrm{A}$。求自感电动势的大小和方向。',
+          answer: '$|\\varepsilon_L| = 3.0\\ \\mathrm{V}$，方向与原电流方向相同。',
+          explanation:
+            '$|\\varepsilon_L| = L\\frac{|\\Delta I|}{\\Delta t} = 0.20\\times\\frac{1.5}{0.10} = 3.0\\ \\mathrm{V}$。由楞次定律，自感电动势要阻碍电流减小，故其方向与原电流方向相同，起「补充」电流的作用。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '长 $l = 0.50\\ \\mathrm{m}$、截面积 $S = 4.0\\times10^{-4}\\ \\mathrm{m^{2}}$、总匝数 $N = 1000$ 的长直螺线管，内部为真空。求其自感系数；若管内充满 $\\mu_r = 500$ 的铁芯，自感变为多少？',
+          answer: '$L \\approx 1.0\\times10^{-3}\\ \\mathrm{H}$；插铁芯后 $L \\approx 0.50\\ \\mathrm{H}$。',
+          explanation:
+            '管内磁感应强度 $B = \\mu_0\\frac{N}{l}I$，磁通量 $\\Phi = BS$，由 $\\Phi = LI$ 得 $L = \\frac{\\mu_0N^{2}S}{l} = \\frac{4\\pi\\times10^{-7}\\times10^{6}\\times4.0\\times10^{-4}}{0.50} \\approx 1.0\\times10^{-3}\\ \\mathrm{H}$。介质中 $\\mu_0$ 换为 $\\mu = \\mu_r\\mu_0$，故 $L$ 增大 $\\mu_r$ 倍，即 $L \\approx 500\\times1.0\\times10^{-3} = 0.50\\ \\mathrm{H}$。',
+          difficulty: 3,
+        },
+        {
+          question:
+            '两个线圈的自感分别为 $L_1 = 0.10\\ \\mathrm{H}$、$L_2 = 0.40\\ \\mathrm{H}$，耦合系数 $k = 0.50$。线圈 1 中的电流以 $\\frac{dI_1}{dt} = 20\\ \\mathrm{A/s}$ 均匀增大，求互感系数与线圈 2 中的互感电动势。',
+          answer: '$M = 0.10\\ \\mathrm{H}$，$|\\varepsilon_{21}| = 2.0\\ \\mathrm{V}$。',
+          explanation:
+            '由 $M = k\\sqrt{L_1L_2} = 0.50\\times\\sqrt{0.10\\times0.40} = 0.50\\times0.20 = 0.10\\ \\mathrm{H}$；互感电动势 $|\\varepsilon_{21}| = M\\frac{dI_1}{dt} = 0.10\\times20 = 2.0\\ \\mathrm{V}$，其方向由楞次定律确定为阻碍线圈 1 中磁通量的增大。',
+          difficulty: 3,
+        },
+      ],
+      level: 2,
+    },
+    {
+      id: 'magnetic-field-energy',
+      title: '磁场的能量',
+      summary: '建立磁场的过程中电源克服自感电动势做功，这部分能量以磁场能量的形式储存在磁场所在的空间中。',
+      formulas: [
+        { latex: String.raw`W_m = \frac{1}{2}LI^{2}`, note: '自感线圈储存的磁场能量' },
+        {
+          latex: String.raw`w_m = \frac{1}{2}BH = \frac{B^{2}}{2\mu}`,
+          note: '磁场能量密度（真空中 μ = μ₀）',
+        },
+        { latex: String.raw`W_m = \int_V w_m\,dV = \frac{1}{2}\int_V \vec{B}\cdot\vec{H}\,dV`, note: '非均匀磁场的总磁能' },
+        {
+          latex: String.raw`w = \frac{1}{2}\left(\varepsilon_0E^{2} + \frac{B^{2}}{\mu_0}\right)`,
+          note: '电磁场的总能量密度（真空）',
+        },
+      ],
+      keyPoints: [
+        '磁场能量储存在磁场所在的空间中，而不是储存在线圈本身。',
+        '磁场能量密度 w_m = B²/(2μ₀)，与电场能量密度 w_e = ε₀E²/2 形式对称。',
+        '计算磁能有两条路：先求 L 再用 W = LI²/2，或直接用能量密度对体积积分（适用于非均匀场）。',
+        '切断自感较大的电路时，储存的磁能通过感应电动势释放，会产生火花（如日光灯镇流器的工作原理）。',
+      ],
+      examples: [
+        {
+          question:
+            '自感 $L = 0.20\\ \\mathrm{H}$ 的线圈中通有 $I = 2.0\\ \\mathrm{A}$ 的电流，求线圈储存的磁场能量。',
+          answer: '$W_m = 0.40\\ \\mathrm{J}$。',
+          explanation:
+            '由 $W_m = \\frac{1}{2}LI^{2} = \\frac{1}{2}\\times0.20\\times2.0^{2} = 0.40\\ \\mathrm{J}$。这部分能量在通电过程中由电源克服自感电动势做功而输入，断电时又通过自感电动势释放出来。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '长直螺线管单位长度匝数 $n = 2000\\ \\mathrm{m^{-1}}$，通有 $I = 2.0\\ \\mathrm{A}$ 的电流，管内为真空。求管内磁场能量密度；若管内磁场占据的体积 $V = 2.0\\times10^{-3}\\ \\mathrm{m^{3}}$，求总磁能。',
+          answer: '$w_m \\approx 10\\ \\mathrm{J/m^{3}}$，$W_m \\approx 2.0\\times10^{-2}\\ \\mathrm{J}$。',
+          explanation:
+            '管内 $B = \\mu_0nI = 4\\pi\\times10^{-7}\\times2000\\times2.0 \\approx 5.0\\times10^{-3}\\ \\mathrm{T}$，故 $w_m = \\frac{B^{2}}{2\\mu_0} = \\frac{(5.0\\times10^{-3})^{2}}{2\\times4\\pi\\times10^{-7}} \\approx 10\\ \\mathrm{J/m^{3}}$（也可用 $w_m = \\frac{1}{2}\\mu_0n^{2}I^{2}$ 直接得到）。$W_m = w_mV = 10\\times2.0\\times10^{-3} = 2.0\\times10^{-2}\\ \\mathrm{J}$。',
+          difficulty: 3,
+        },
+      ],
+      level: 2,
+    },
+    {
+      id: 'transient-circuit',
+      title: '电感和电容电路的暂态过程',
+      summary: 'RL 与 RC 电路中的电流、电压按指数规律过渡，时间常数决定暂态过程的长短（教材中标为选学内容）。',
+      formulas: [
+        {
+          latex: String.raw`i = I_0\left(1 - e^{-t/\tau}\right),\quad \tau = \frac{L}{R}`,
+          note: 'RL 电路接通电源（I₀ = ε/R 为稳态电流）',
+        },
+        { latex: String.raw`i = I_0 e^{-t/\tau}`, note: 'RL 电路短接（电流衰减）' },
+        {
+          latex: String.raw`u_C = \varepsilon\left(1 - e^{-t/\tau}\right),\quad \tau = RC`,
+          note: 'RC 电路充电',
+        },
+        { latex: String.raw`u_C = U_0 e^{-t/\tau}`, note: 'RC 电路放电' },
+      ],
+      keyPoints: [
+        '时间常数 τ 决定过渡过程的长短：RL 电路 τ = L/R，RC 电路 τ = RC，经过 3τ~5τ 可认为过程基本结束。',
+        '电感中的电流不能突变（否则感应电动势趋于无穷），电容两端的电压不能突变。',
+        '开关接通的瞬间：电感相当于断路、电容相当于短路；达到稳态后：电感相当于短路、电容相当于断路。',
+        '暂态过程中电源提供的能量最终以焦耳热的形式耗散在电阻上。',
+      ],
+      examples: [
+        {
+          question:
+            '自感 $L = 0.50\\ \\mathrm{H}$、电阻 $R = 10\\ \\Omega$ 的线圈与 $\\varepsilon = 6.0\\ \\mathrm{V}$ 的直流电源串联（忽略电源内阻与线圈以外的电阻）。开关闭合后，求电路的时间常数、稳态电流，以及 $t = \\tau$ 时的电流。',
+          answer: '$\\tau = 0.050\\ \\mathrm{s}$，$I_0 = 0.60\\ \\mathrm{A}$，$i(\\tau) \\approx 0.38\\ \\mathrm{A}$。',
+          explanation:
+            '$\\tau = \\frac{L}{R} = \\frac{0.50}{10} = 0.050\\ \\mathrm{s}$；稳态时自感电动势为零，$I_0 = \\frac{\\varepsilon}{R} = 0.60\\ \\mathrm{A}$；由 $i = I_0(1 - e^{-t/\\tau})$ 得 $i(\\tau) = 0.60\\times(1 - e^{-1}) = 0.60\\times0.632 \\approx 0.38\\ \\mathrm{A}$。可见经过一个时间常数，电流只达到稳态值的 63%。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '电阻 $R = 2.0\\ \\mathrm{k\\Omega}$ 与电容 $C = 5.0\\ \\mu\\mathrm{F}$ 串联后接到 $\\varepsilon = 10\\ \\mathrm{V}$ 的直流电源上，电容初始不带电。求时间常数、开关闭合 $0.020\\ \\mathrm{s}$ 后电容两端的电压，以及最终电容器所带的电荷量。',
+          answer: '$\\tau = 1.0\\times10^{-2}\\ \\mathrm{s}$，$u_C \\approx 8.6\\ \\mathrm{V}$，$Q = 5.0\\times10^{-5}\\ \\mathrm{C}$。',
+          explanation:
+            '$\\tau = RC = 2.0\\times10^{3}\\times5.0\\times10^{-6} = 1.0\\times10^{-2}\\ \\mathrm{s}$，故 $t = 0.020\\ \\mathrm{s} = 2\\tau$；由 $u_C = \\varepsilon(1 - e^{-t/\\tau})$ 得 $u_C = 10\\times(1 - e^{-2}) = 10\\times0.865 \\approx 8.6\\ \\mathrm{V}$。稳态时电容相当于断路，$u_C = \\varepsilon$，故 $Q = C\\varepsilon = 5.0\\times10^{-6}\\times10 = 5.0\\times10^{-5}\\ \\mathrm{C}$。',
+          difficulty: 2,
+        },
       ],
       level: 3,
     },
     {
+      id: 'displacement-current',
+      title: '位移电流',
+      summary: '变化的电场等效于一种电流，它和传导电流一样在周围激发磁场，使安培环路定理在非恒定情形下依然成立。',
+      formulas: [
+        {
+          latex: String.raw`I_d = \frac{d\Phi_D}{dt} = \varepsilon_0\frac{d\Phi_E}{dt}`,
+          note: '位移电流（真空中；介质中用 Φ_D = ∫D·dS）',
+        },
+        { latex: String.raw`j_d = \frac{\partial \vec{D}}{\partial t}`, note: '位移电流密度' },
+        {
+          latex: String.raw`\oint_L \vec{H}\cdot d\vec{l} = I + I_d`,
+          note: '全电流安培环路定理',
+        },
+      ],
+      keyPoints: [
+        '位移电流不是电荷的定向移动，其本质是变化的电场，可以在真空中存在。',
+        '位移电流与传导电流在激发磁场这一点上完全等效，但它不产生焦耳热。',
+        '全电流 = 传导电流 + 位移电流，全电流总是连续的，这是位移电流假设的核心。',
+        '电容器充电时，导线中的传导电流与极板间的位移电流大小相等，共同构成闭合的全电流。',
+      ],
+      examples: [
+        {
+          question:
+            '平行板电容器极板面积 $S = 0.010\\ \\mathrm{m^{2}}$，板间为真空。若板间电场的变化率 $\\frac{dE}{dt} = 1.0\\times10^{12}\\ \\mathrm{V/(m\\cdot s)}$，求板间的位移电流。',
+          answer: '$I_d \\approx 8.9\\times10^{-2}\\ \\mathrm{A}$。',
+          explanation:
+            '位移电流 $I_d = \\frac{d\\Phi_D}{dt} = \\varepsilon_0\\frac{d\\Phi_E}{dt} = \\varepsilon_0S\\frac{dE}{dt} = 8.85\\times10^{-12}\\times0.010\\times1.0\\times10^{12} \\approx 8.9\\times10^{-2}\\ \\mathrm{A}$。位移电流的本质是变化的电场，它和传导电流一样能在周围激发磁场。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '圆形平行板电容器的极板半径 $R = 0.10\\ \\mathrm{m}$，板间为真空，电场沿轴线的方向均匀且以 $\\frac{dE}{dt} = 5.0\\times10^{11}\\ \\mathrm{V/(m\\cdot s)}$ 增大。求板间的位移电流密度，以及极板间距轴线 $r = 0.05\\ \\mathrm{m}$ 处的磁感应强度。',
+          answer: '$j_d \\approx 4.4\\ \\mathrm{A/m^{2}}$，$B \\approx 1.4\\times10^{-7}\\ \\mathrm{T}$。',
+          explanation:
+            '$j_d = \\varepsilon_0\\frac{dE}{dt} = 8.85\\times10^{-12}\\times5.0\\times10^{11} \\approx 4.4\\ \\mathrm{A/m^{2}}$。取以轴线为圆心、半径 $r$ 的圆为环路，由全电流定理 $H\\cdot2\\pi r = j_d\\pi r^{2}$，得 $H = \\frac{j_dr}{2} = \\frac{4.4\\times0.05}{2} \\approx 0.11\\ \\mathrm{A/m}$，故 $B = \\mu_0H = 4\\pi\\times10^{-7}\\times0.11 \\approx 1.4\\times10^{-7}\\ \\mathrm{T}$。这说明变化电场的磁场与圆柱形电流产生的磁场分布相同。',
+          difficulty: 3,
+        },
+      ],
+      level: 2,
+    },
+    {
       id: 'maxwell',
       title: '麦克斯韦方程组',
-      summary: '位移电流假设使电场与磁场完全对称，预言了电磁波的存在。',
+      summary: '四个方程统一描述电场与磁场的产生与相互激发，并预言了电磁波的存在及其传播速度。',
       formulas: [
         { latex: String.raw`\oint_S \vec{D}\cdot d\vec{S} = q_{\mathrm{free}}`, note: '高斯定理（电场）' },
         { latex: String.raw`\oint_S \vec{B}\cdot d\vec{S} = 0`, note: '高斯定理（磁场）' },
@@ -888,10 +1123,11 @@ export const electromagnetism: Chapter = {
         { latex: String.raw`c = \frac{1}{\sqrt{\varepsilon_0\mu_0}}`, note: '真空中电磁波速度' },
       ],
       keyPoints: [
-        '位移电流 Id = dΦD/dt 的本质是变化的电场，可在真空中存在。',
-        '变化电场产生磁场、变化磁场产生电场，二者相互激发形成电磁波。',
-        '真空中电磁波速度 c = 1/√(ε₀μ₀) ≈ 3.0×10⁸ m/s。',
-        '麦克斯韦方程组是经典电磁学的完整总结，也是狭义相对论的实验基础之一。',
+        '麦克斯韦方程组由四个方程组成：电场高斯定理、磁场高斯定理、法拉第电磁感应定律和全电流安培环路定理。',
+        '两个高斯定理表明：电场是有源场（电荷是电场的源），磁场是无源场（不存在磁单极子）。',
+        '变化电场激发磁场、变化磁场激发电场，二者相互激发便形成电磁波，真空中 c = 1/√(ε₀μ₀) ≈ 3.0×10⁸ m/s。',
+        '方程组需与介质性能方程 D = εE、B = μH、j = σE 联立，才能求解具体的电磁场问题。',
+        '麦克斯韦方程组是经典电磁学的完整总结，也是狭义相对论建立的重要实验基础之一。',
       ],
       examples: [
         {
@@ -904,11 +1140,133 @@ export const electromagnetism: Chapter = {
         },
         {
           question:
-            '平行板电容器极板面积 $S = 0.010\\ \\mathrm{m^{2}}$，板间为真空。若板间电场的变化率 $\\frac{dE}{dt} = 1.0\\times10^{12}\\ \\mathrm{V/(m\\cdot s)}$，求板间的位移电流。',
-          answer: '$I_d \\approx 8.9\\times10^{-2}\\ \\mathrm{A}$。',
+            '一圆形平行板电容器极板半径 $R = 0.20\\ \\mathrm{m}$，充电电流 $I = 2.0\\ \\mathrm{A}$（位移电流在极板上均匀分布）。求极板间距轴线 $r = 0.10\\ \\mathrm{m}$ 处的磁感应强度。',
+          answer: '$B = 1.0\\times10^{-6}\\ \\mathrm{T}$。',
           explanation:
-            '位移电流 $I_d = \\frac{d\\Phi_D}{dt} = \\varepsilon_0\\frac{d\\Phi_E}{dt} = \\varepsilon_0S\\frac{dE}{dt} = 8.85\\times10^{-12}\\times0.010\\times1.0\\times10^{12} \\approx 8.9\\times10^{-2}\\ \\mathrm{A}$。位移电流的本质是变化的电场，它和传导电流一样能在周围激发磁场。',
+            '极板间的位移电流等于导线中的充电电流，且均匀分布在圆板上，故半径 $r$ 的圆内包含的位移电流为 $I_d(r) = I\\frac{r^{2}}{R^{2}} = 2.0\\times\\frac{0.10^{2}}{0.20^{2}} = 0.50\\ \\mathrm{A}$。取该圆为环路，由全电流定理 $H\\cdot2\\pi r = I_d(r)$ 得 $H = 0.50/(2\\pi\\times0.10) \\approx 0.80\\ \\mathrm{A/m}$，故 $B = \\mu_0H \\approx 1.0\\times10^{-6}\\ \\mathrm{T}$。注意位移电流只算环路所围面积内的那部分。',
+          difficulty: 3,
+        },
+      ],
+      level: 3,
+    },
+    {
+      id: 'em-oscillation',
+      title: '电磁振荡',
+      summary: 'LC 回路中电场能与磁场能相互转化，形成无阻尼自由振荡，周期只由 L 与 C 决定（教材中标为选学内容）。',
+      formulas: [
+        {
+          latex: String.raw`q = Q_0\cos(\omega t + \varphi),\qquad \omega = \frac{1}{\sqrt{LC}}`,
+          note: '电荷的简谐振荡（无阻尼自由振荡）',
+        },
+        { latex: String.raw`i = \frac{dq}{dt} = -Q_0\omega\sin(\omega t + \varphi)`, note: '回路中的振荡电流' },
+        { latex: String.raw`T = 2\pi\sqrt{LC},\qquad \nu = \frac{1}{2\pi\sqrt{LC}}`, note: '振荡周期与频率（汤姆孙公式）' },
+        {
+          latex: String.raw`\frac{q^{2}}{2C} + \frac{1}{2}Li^{2} = \frac{Q_0^{2}}{2C}`,
+          note: '电场能与磁场能之和守恒',
+        },
+      ],
+      keyPoints: [
+        'LC 回路中电荷、电流按正弦规律变化，电场能与磁场能相互转化，总能量保持不变。',
+        '振荡周期 T = 2π√(LC) 只由电感与电容决定，与初始充电的多少无关。',
+        '电流最大时电容器电荷为零（磁场能最大）；电荷最大时电流为零（电场能最大）。',
+        '实际回路总有电阻，振荡是阻尼振荡，能量最终全部转化为焦耳热。',
+      ],
+      examples: [
+        {
+          question:
+            '由 $L = 2.0\\ \\mathrm{mH}$ 的电感与 $C = 5.0\\ \\mu\\mathrm{F}$ 的电容组成 LC 振荡回路。求振荡的角频率、周期和频率。',
+          answer: '$\\omega = 1.0\\times10^{4}\\ \\mathrm{rad/s}$，$T \\approx 6.3\\times10^{-4}\\ \\mathrm{s}$，$\\nu \\approx 1.6\\times10^{3}\\ \\mathrm{Hz}$。',
+          explanation:
+            '$\\omega = \\frac{1}{\\sqrt{LC}} = \\frac{1}{\\sqrt{2.0\\times10^{-3}\\times5.0\\times10^{-6}}} = \\frac{1}{\\sqrt{1.0\\times10^{-8}}} = 1.0\\times10^{4}\\ \\mathrm{rad/s}$；$T = \\frac{2\\pi}{\\omega} = 6.28\\times10^{-4}\\ \\mathrm{s}$，$\\nu = \\frac{1}{T} \\approx 1.6\\times10^{3}\\ \\mathrm{Hz}$。',
           difficulty: 2,
+        },
+        {
+          question:
+            '在 $L = 1.0\\ \\mathrm{mH}$、$C = 4.0\\ \\mu\\mathrm{F}$ 的 LC 回路中，初始时电容充电到 $U_0 = 100\\ \\mathrm{V}$，然后闭合回路开始振荡（忽略电阻）。求回路的总能量和振荡电流的最大值。',
+          answer: '$W = 2.0\\times10^{-2}\\ \\mathrm{J}$，$I_{\\max} \\approx 6.3\\ \\mathrm{A}$。',
+          explanation:
+            '初始电流为零，能量全部是电场能：$W = \\frac{1}{2}CU_0^{2} = \\frac{1}{2}\\times4.0\\times10^{-6}\\times100^{2} = 2.0\\times10^{-2}\\ \\mathrm{J}$。电流最大时电荷为零，能量全部为磁场能：$\\frac{1}{2}LI_{\\max}^{2} = W$，故 $I_{\\max} = \\sqrt{\\frac{2W}{L}} = \\sqrt{\\frac{2\\times2.0\\times10^{-2}}{1.0\\times10^{-3}}} = \\sqrt{40} \\approx 6.3\\ \\mathrm{A}$。',
+          difficulty: 3,
+        },
+      ],
+      level: 3,
+    },
+    {
+      id: 'plane-em-wave',
+      title: '平面电磁波',
+      summary: '变化的电场与磁场相互激发形成电磁波，在真空中以光速传播，E 与 B 同相、互相垂直且都与传播方向垂直。',
+      formulas: [
+        { latex: String.raw`E = cB,\qquad v = \frac{1}{\sqrt{\varepsilon\mu}} = \frac{c}{\sqrt{\varepsilon_r\mu_r}}`, note: '真空中 E = cB；介质中速度为 v' },
+        { latex: String.raw`\vec{S} = \vec{E}\times\vec{H},\qquad S = \frac{EB}{\mu_0}`, note: '坡印廷矢量：单位面积的能流' },
+        {
+          latex: String.raw`I = \bar{S} = \frac{1}{2}\varepsilon_0cE_0^{2} = \frac{E_0^{2}}{2\mu_0c}`,
+          note: '真空中平均能流密度（波的强度）',
+        },
+        { latex: String.raw`c = \lambda\nu,\qquad \lambda = \frac{v}{\nu}`, note: '波长、频率与波速的关系' },
+      ],
+      keyPoints: [
+        '电磁波是横波：E、B 都与传播方向垂直，E 与 B 同相位且互相垂直，E×B 指向传播方向。',
+        '真空中 E = cB；介质中 v = c/√(εrμr)，折射率 n = √(εrμr)，E = vB。',
+        '坡印廷矢量 S = E×H 表示单位时间通过单位垂直面积的能量，其方向就是能量流动方向。',
+        '真空中电场能与磁场能的平均值相等（各占一半），平均能流密度与振幅的平方成正比。',
+      ],
+      examples: [
+        {
+          question:
+            '真空中一平面电磁波的电场振幅 $E_0 = 300\\ \\mathrm{V/m}$。求磁感应强度的振幅与波的平均能流密度（强度）。',
+          answer: '$B_0 = 1.0\\times10^{-6}\\ \\mathrm{T}$，$I \\approx 1.2\\times10^{2}\\ \\mathrm{W/m^{2}}$。',
+          explanation:
+            '真空中 $B_0 = \\frac{E_0}{c} = \\frac{300}{3.0\\times10^{8}} = 1.0\\times10^{-6}\\ \\mathrm{T}$；强度 $I = \\frac{1}{2}\\varepsilon_0cE_0^{2} = \\frac{1}{2}\\times8.85\\times10^{-12}\\times3.0\\times10^{8}\\times300^{2} \\approx 1.2\\times10^{2}\\ \\mathrm{W/m^{2}}$。也可用 $I = \\frac{E_0^{2}}{2\\mu_0c}$ 计算，结果相同。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '某广播电台发射的电磁波频率 $\\nu = 1.0\\times10^{8}\\ \\mathrm{Hz}$。求它在真空中的波长；若它进入 $\\varepsilon_r = 2.25$、$\\mu_r = 1$ 的介质，波长变为多少？',
+          answer: '真空中 $\\lambda_0 = 3.0\\ \\mathrm{m}$；介质中 $\\lambda = 2.0\\ \\mathrm{m}$。',
+          explanation:
+            '真空中 $\\lambda_0 = \\frac{c}{\\nu} = \\frac{3.0\\times10^{8}}{1.0\\times10^{8}} = 3.0\\ \\mathrm{m}$。介质中 $v = \\frac{c}{\\sqrt{\\varepsilon_r\\mu_r}} = \\frac{3.0\\times10^{8}}{\\sqrt{2.25}} = 2.0\\times10^{8}\\ \\mathrm{m/s}$，频率由波源决定、进入介质后不变，故 $\\lambda = \\frac{v}{\\nu} = 2.0\\ \\mathrm{m}$（折射率 n = 1.5，波长缩短为 1/n）。',
+          difficulty: 2,
+        },
+        {
+          question:
+            '真空中平面电磁波的电场振幅 $E_0 = 100\\ \\mathrm{V/m}$。求电场与磁场的平均能量密度、总平均能量密度，并由能量密度求波的强度。',
+          answer: '$\\bar{w}_e = \\bar{w}_m \\approx 2.2\\times10^{-8}\\ \\mathrm{J/m^{3}}$，$\\bar{w} \\approx 4.4\\times10^{-8}\\ \\mathrm{J/m^{3}}$，$I \\approx 13\\ \\mathrm{W/m^{2}}$。',
+          explanation:
+            '电场能量密度 $w_e = \\frac{1}{2}\\varepsilon_0E^{2}$，对时间取平均得 $\\bar{w}_e = \\frac{1}{4}\\varepsilon_0E_0^{2} = \\frac{1}{4}\\times8.85\\times10^{-12}\\times100^{2} \\approx 2.2\\times10^{-8}\\ \\mathrm{J/m^{3}}$；真空中 $\\bar{w}_m = \\bar{w}_e$，故 $\\bar{w} = 2\\bar{w}_e \\approx 4.4\\times10^{-8}\\ \\mathrm{J/m^{3}}$。强度等于能量密度乘以波速：$I = c\\bar{w} = 3.0\\times10^{8}\\times4.4\\times10^{-8} \\approx 13\\ \\mathrm{W/m^{2}}$，与 $I = \\frac{1}{2}\\varepsilon_0cE_0^{2}$ 一致。',
+          difficulty: 3,
+        },
+      ],
+      level: 3,
+    },
+    {
+      id: 'em-field-relativity',
+      title: '电磁场的统一性与相对性',
+      summary: '电场与磁场是同一电磁场在不同惯性系中的不同表现，参考系变换会把一种场部分地转换为另一种场（教材中标为选学内容）。',
+      formulas: [
+        { latex: String.raw`\vec{E}' = \gamma\left(\vec{E} + \vec{v}\times\vec{B}\right)`, note: '场的变换：运动参考系中测得的电场' },
+        {
+          latex: String.raw`\vec{B}' = \gamma\left(\vec{B} - \frac{1}{c^{2}}\vec{v}\times\vec{E}\right)`,
+          note: '场的变换：运动参考系中测得的磁感应强度',
+        },
+        {
+          latex: String.raw`E^{2} - c^{2}B^{2} = \mathrm{inv},\qquad \vec{E}\cdot\vec{B} = \mathrm{inv}`,
+          note: '两个洛伦兹不变量（任何惯性系中相同）',
+        },
+      ],
+      keyPoints: [
+        '电场与磁场没有绝对界限：在某一参考系中只有电场，在相对运动的参考系中会同时出现磁场，反之亦然。',
+        '运动电荷的磁场可以看成它的电场在另一参考系中的表现，电与磁本质上是同一种相互作用的两个侧面。',
+        'E² − c²B² 与 E·B 是洛伦兹不变量，对所有惯性系都相同，可用来判断场能否被"纯电场化"或"纯磁场化"。',
+        '低速极限 v ≪ c 时 γ ≈ 1，E′ ≈ E + v×B、B′ ≈ B − v×E/c²，与经典电磁学的结论一致。',
+      ],
+      examples: [
+        {
+          question:
+            '在实验室参考系中某区域只有匀强磁场 $B = 0.50\\ \\mathrm{T}$，一电荷以 $v = 0.10c$ 垂直于 $\\vec{B}$ 运动。求电荷静止参考系中的电场强度大小与磁感应强度（取该速度下的 $\\gamma \\approx 1.01$）。',
+          answer: '$E^{\\prime} \\approx 1.5\\times10^{7}\\ \\mathrm{V/m}$，$B^{\\prime} \\approx 0.50\\ \\mathrm{T}$。',
+          explanation:
+            '实验室系中场只有磁场（$E = 0$），由 $\\vec{E}^{\\prime} = \\gamma\\left(\\vec{E} + \\vec{v}\\times\\vec{B}\\right)$ 得 $E^{\\prime} = \\gamma vB = 1.01\\times0.10\\times3.0\\times10^{8}\\times0.50 \\approx 1.5\\times10^{7}\\ \\mathrm{V/m}$，方向为 $\\vec{v}\\times\\vec{B}$；由 $\\vec{B}^{\\prime} = \\gamma\\vec{B}$（$E = 0$）得 $B^{\\prime} \\approx 0.50\\ \\mathrm{T}$。可见纯磁场在运动的参考系中「出现」了电场，这正是洛伦兹力与电磁感应相互统一的根源。',
+          difficulty: 3,
         },
       ],
       level: 3,
